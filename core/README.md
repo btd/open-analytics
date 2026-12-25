@@ -1,9 +1,9 @@
-# @open-analytics/core
+# @btd/oa-core
 
 MIT-licensed project definitions, validation and storage estimates. Server packages depend on core and export their own `init()` and `defineProject()`. Use core directly for definitions shared by an application and a collector.
 
 ```ts
-import { defineProject, retainedRowsFor } from '@open-analytics/core'
+import { defineProject, retainedRowsFor } from '@btd/oa-core'
 
 export const projects = {
   tools: defineProject({
