@@ -4,7 +4,7 @@ Publish all five packages **only through the public [GitHub Actions release work
 
 ## Release history
 
-The [initial Actions run](https://github.com/btd/open-analytics/actions/runs/51798950430) failed npm authentication. The five packages at [v0.1.0](https://github.com/btd/open-analytics/tree/v0.1.0) were published manually from the tagged source as a one-time exception. They have no GitHub Actions provenance. Starting with v0.1.1, the release workflow uses npm trusted publishing exclusively.
+The [changelog](CHANGELOG.md) records the manual 0.1.0 exception and links to the provenance of the first trusted release. Add release notes for each version, including any migration steps. After publication, link the public workflow run and the package provenance records.
 
 ## Subsequent releases
 

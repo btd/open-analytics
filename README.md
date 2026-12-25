@@ -1,5 +1,7 @@
 # Open Analytics
 
+[Changelog](CHANGELOG.md) · [Project configuration](CONFIGURATION.md) · [Trust contract](TRUST.md)
+
 Self-hosted, opt-in usage counts for open-source apps and CLIs. One deployment serves multiple projects. Anyone can inspect the event definitions and download the latest hourly snapshot of counters. The client, server and configuration are [MIT licensed](LICENSE).
 
 **Only count actions that are safe to publish immediately, even at a count of one.** Read the [trust contract](TRUST.md) before integrating. The examples below use fictional projects.
