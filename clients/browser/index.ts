@@ -1,5 +1,5 @@
-import type { ProjectDefinitions } from '@open-analytics/core'
-import { client, type ClientOptions } from '@open-analytics/core/client'
+import type { ProjectDefinitions } from '@btd/oa-core'
+import { client, type ClientOptions } from '@btd/oa-core/client'
 
 // A privacy preference overrides app consent. Recheck it for every event.
 export function privacyRequested(): boolean {

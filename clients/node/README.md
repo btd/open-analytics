@@ -1,9 +1,9 @@
-# @open-analytics/client-node
+# @btd/oa-client-node
 
 MIT-licensed opt-in event client. The Node.js client honors DO_NOT_TRACK=1.
 
 ```ts
-import { createClient } from '@open-analytics/client-node'
+import { createClient } from '@btd/oa-client-node'
 import { projects } from './projects.ts'
 
 const analytics = createClient({ origin: 'https://analytics.example.org', projects })

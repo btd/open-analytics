@@ -1,4 +1,4 @@
-import { resolveConfig, type Config, type Registry } from '@open-analytics/core'
+import { resolveConfig, type Config, type Registry } from '@btd/oa-core'
 import {
   pendingRollups,
   handle,
@@ -8,14 +8,14 @@ import {
   type Settings,
   type Store,
   type Counter
-} from '@open-analytics/core/server'
+} from '@btd/oa-core/server'
 import { localLimiter } from './limiter.ts'
 import { errorMonitor, type EventEmitter } from 'node:events'
 import { createServer } from 'node:http'
 import { migrate } from './migrate.ts'
 import { DatabaseSync } from 'node:sqlite'
 
-export { defineProject, type Config, type ProjectDefinitions } from '@open-analytics/core'
+export { defineProject, type Config, type ProjectDefinitions } from '@btd/oa-core'
 
 export function createCollector(
   registry: Registry,

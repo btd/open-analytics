@@ -1,4 +1,4 @@
-import type { ProjectDefinitions } from '@open-analytics/core'
+import type { ProjectDefinitions } from '@btd/oa-core'
 
 // Each group is one independently stored breakdown. The first is used for totals.
 export const definitions = {

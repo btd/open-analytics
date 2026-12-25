@@ -1,9 +1,9 @@
-# @open-analytics/client-browser
+# @btd/oa-client-browser
 
 MIT-licensed opt-in event client. The browser client honors Global Privacy Control and Do Not Track. It stays silent during server-side rendering.
 
 ```ts
-import { createClient } from '@open-analytics/client-browser'
+import { createClient } from '@btd/oa-client-browser'
 import { projects } from './projects.ts'
 
 const analytics = createClient({ origin: 'https://analytics.example.org', projects })

@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { defineProject, init as initWorker } from '@open-analytics/server-cloudflare'
-import { init as initNode } from '@open-analytics/server-node'
-import { createClient } from '@open-analytics/client-node'
-import * as core from '@open-analytics/core'
+import { defineProject, init as initWorker } from '@btd/oa-server-cloudflare'
+import { init as initNode } from '@btd/oa-server-node'
+import { createClient } from '@btd/oa-client-node'
+import * as core from '@btd/oa-core'
 
 const project = () => ({
   name: 'Tools',

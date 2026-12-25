@@ -1,11 +1,11 @@
-import { resolveProjects } from '@open-analytics/core'
+import { resolveProjects } from '@btd/oa-core'
 import { definitions } from '../examples/projects.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { DatabaseSync } from 'node:sqlite'
-import { createCollector } from '@open-analytics/server-node'
-import { createClient } from '@open-analytics/client-node'
+import { createCollector } from '@btd/oa-server-node'
+import { createClient } from '@btd/oa-client-node'
 import worker from '../examples/worker.ts'
 
 const registry = resolveProjects(definitions)
@@ -227,7 +227,7 @@ test('privacy headers block writes, disclosures are public and pausing preserves
 })
 
 test('browser build stays silent when imported during server-side rendering', async (t) => {
-  const browser = await import('@open-analytics/client-browser')
+  const browser = await import('@btd/oa-client-browser')
   const send = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 204 }))
   assert.equal(
     await browser

@@ -1,4 +1,4 @@
-import type { Allow } from '@open-analytics/core/server'
+import type { Allow } from '@btd/oa-core/server'
 
 export function localLimiter(limit = 120, now = Date.now): Allow {
   const buckets = new Map<string, { expires: number; used: number }>()

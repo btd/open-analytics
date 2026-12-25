@@ -34,7 +34,7 @@ jobs:
             const file = directory + '/package.json'
             const pkg = JSON.parse(readFileSync(file))
             assert.equal(pkg.version, version)
-            if (directory !== 'core') assert.equal(pkg.dependencies['@open-analytics/core'], version)
+            if (directory !== 'core') assert.equal(pkg.dependencies['@btd/oa-core'], version)
             assert.deepEqual(pkg.repository, {type:'git', url:'git+https://github.com/' + process.env.GITHUB_REPOSITORY + '.git', directory})
           }
           JS

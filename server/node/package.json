@@ -1,5 +1,5 @@
 {
-  "name": "@open-analytics/server-node",
+  "name": "@btd/oa-server-node",
   "version": "0.1.0",
   "type": "module",
   "license": "MIT",
@@ -14,7 +14,7 @@
   },
   "types": "./dist/index.d.ts",
   "dependencies": {
-    "@open-analytics/core": "0.1.0"
+    "@btd/oa-core": "0.1.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.5"

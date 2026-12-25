@@ -20,7 +20,7 @@ enabled = false
 
 [[d1_databases]]
 binding = "DB"
-migrations_dir = "node_modules/@open-analytics/server-cloudflare/migrations"
+migrations_dir = "node_modules/@btd/oa-server-cloudflare/migrations"
 database_name = "open-analytics"
 database_id = "REPLACE_WITH_DATABASE_ID"
 

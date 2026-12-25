@@ -7,8 +7,8 @@ import { promisify } from 'node:util'
 import { once } from 'node:events'
 import { DatabaseSync } from 'node:sqlite'
 import assert from 'node:assert/strict'
-import { createCollector } from '@open-analytics/server-node'
-import { resolveProjects } from '@open-analytics/core'
+import { createCollector } from '@btd/oa-server-node'
+import { resolveProjects } from '@btd/oa-core'
 import { definitions } from '../examples/projects.ts'
 
 const db = new DatabaseSync(':memory:')
@@ -38,7 +38,7 @@ const page = createServer((req, res) => {
   }
   res.writeHead(200, { 'Content-Type': 'text/html' })
   res.end(`<!doctype html><body>
-  <script type="importmap">{"imports":{"@open-analytics/core/client":"/core/dist/client.js"}}</script>
+  <script type="importmap">{"imports":{"@btd/oa-core/client":"/core/dist/client.js"}}</script>
   <script type="module">
     import {createClient} from '/clients/browser/dist/index.js'
     const {count} = createClient({ origin: '${origin}', projects: ${JSON.stringify(definitions)} })

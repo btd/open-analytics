@@ -1,6 +1,6 @@
 import { env } from 'node:process'
-import type { ProjectDefinitions } from '@open-analytics/core'
-import { client, type ClientOptions } from '@open-analytics/core/client'
+import type { ProjectDefinitions } from '@btd/oa-core'
+import { client, type ClientOptions } from '@btd/oa-core/client'
 
 export function createClient<const P extends ProjectDefinitions>(options: ClientOptions<P>) {
   return client(options, async (url) => {

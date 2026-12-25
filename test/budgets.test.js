@@ -1,4 +1,4 @@
-import { resolveProjects } from '@open-analytics/core'
+import { resolveProjects } from '@btd/oa-core'
 import { definitions } from '../examples/projects.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'

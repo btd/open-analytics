@@ -1,9 +1,9 @@
-# @open-analytics/server-cloudflare
+# @btd/oa-server-cloudflare
 
 MIT-licensed collector for Workers, D1 and KV. Save as `analytics.ts`.
 
 ```ts
-import { init } from '@open-analytics/server-cloudflare'
+import { init } from '@btd/oa-server-cloudflare'
 
 export default init({
   projects: {

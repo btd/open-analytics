@@ -8,17 +8,17 @@ Self-hosted, opt-in usage counts for open-source apps and CLIs. One deployment s
 
 | Package | Use |
 | --- | --- |
-| [@open-analytics/server-cloudflare](server/cloudflare) | `export default init({ projects })` for Workers, D1 and KV |
-| [@open-analytics/server-node](server/node) | `init({ projects }, { port: 8787 })` for Node.js and SQLite |
-| [@open-analytics/client-browser](clients/browser) | `createClient({ origin, projects })` for a browser window |
-| [@open-analytics/client-node](clients/node) | The same client API for a Node.js CLI |
-| [@open-analytics/core](core) | Shared types, validation, protocol and storage schema |
+| [@btd/oa-server-cloudflare](server/cloudflare) | `export default init({ projects })` for Workers, D1 and KV |
+| [@btd/oa-server-node](server/node) | `init({ projects }, { port: 8787 })` for Node.js and SQLite |
+| [@btd/oa-client-browser](clients/browser) | `createClient({ origin, projects })` for a browser window |
+| [@btd/oa-client-node](clients/node) | The same client API for a Node.js CLI |
+| [@btd/oa-core](core) | Shared types, validation, protocol and storage schema |
 
 Each server package provides its own `init`. Supply your public configuration in your own TypeScript file. This minimal Worker counts a single action.
 
 ```ts
 // analytics.ts
-import { init } from '@open-analytics/server-cloudflare'
+import { init } from '@btd/oa-server-cloudflare'
 
 export default init({
   projects: {
@@ -60,7 +60,13 @@ curl "$base/v1"
 
 ## Install in your own project
 
-The package names are provisional and these builds are unpublished. After `npm ci` in this repository, build local npm packages.
+For a published release, install the package for your runtime in an ES module project. npm pulls in `@btd/oa-core` automatically.
+
+```sh
+npm install @btd/oa-server-cloudflare
+```
+
+For a local build or an unreleased version, run `npm ci` in this repository, then pack the workspaces.
 
 ```sh
 npm run build
@@ -74,10 +80,10 @@ In a separate ES module project, install the core tarball alongside the package 
 npm init -y
 npm pkg set type=module
 packages=/path/to/open-analytics/dist
-npm install "$packages/open-analytics-core-0.1.0.tgz" "$packages/open-analytics-server-cloudflare-0.1.0.tgz"
+npm install "$packages/btd-oa-core-0.1.0.tgz" "$packages/btd-oa-server-cloudflare-0.1.0.tgz"
 ```
 
-Save the Worker example as `analytics.ts` and follow [deployment](#deploy-a-collector). For SQLite use `open-analytics-server-node-0.1.0.tgz` instead of the Worker tarball. For an app, install core with `open-analytics-client-browser-0.1.0.tgz` or `open-analytics-client-node-0.1.0.tgz`. Each package includes ES modules and TypeScript declarations.
+Save the Worker example as `analytics.ts` and follow [deployment](#deploy-a-collector). For SQLite use `btd-oa-server-node-0.1.0.tgz` instead of the Worker tarball. For an app, install core with `btd-oa-client-browser-0.1.0.tgz` or `btd-oa-client-node-0.1.0.tgz`. Each package includes ES modules and TypeScript declarations.
 
 ## Choose what survives an event
 
@@ -115,7 +121,7 @@ The Node client honors DO_NOT_TRACK=1. Keep the collector origin fixed and discl
 Link the prompt to your deployment disclosure and show the exact URL. Call the client only for the actions covered by consent.
 
 ```ts
-import { createClient } from '@open-analytics/client-node'
+import { createClient } from '@btd/oa-client-node'
 import { projects } from './projects.ts'
 
 const analytics = createClient({ origin: 'https://analytics.example.org', projects })
@@ -134,7 +140,7 @@ The client checks the registry locally. It sends nothing without explicit opt-in
 
 ## Run in a browser
 
-For the same build event, change the client import to `import { createClient } from '@open-analytics/client-browser'`. Bundle it with your site. The browser client returns false outside a browser window, including during server-side rendering. Read the current consent setting on every action. Use a separate HTTPS origin for the collector and include it in your Content Security Policy's connect-src if needed.
+For the same build event, change the client import to `import { createClient } from '@btd/oa-client-browser'`. Bundle it with your site. The browser client returns false outside a browser window, including during server-side rendering. Read the current consent setting on every action. Use a separate HTTPS origin for the collector and include it in your Content Security Policy's connect-src if needed.
 
 Before every send, the browser checks [Global Privacy Control](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/globalPrivacyControl) and legacy [Do Not Track](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/doNotTrack). We treat either affirmative signal as an opt-out even after app consent. The client sends nothing and returns false. Absence of a signal never grants consent. The collector also rejects POSTs with Sec-GPC: 1 or DNT: 1 before counting. Preserve these headers at your proxy. A header-only signal still reaches the network. Readers can inspect reports regardless of preference.
 
@@ -196,7 +202,7 @@ Missing required fields or an invalid source URL disable writes with HTTP 503. T
 
 ### Node.js and SQLite
 
-Copy `node_modules/@open-analytics/server-node/deployment.env.example` to `.env`, fill in the fields and set DB_PATH to a persistent writable path. Run the following as an unprivileged user under your service manager from your deployment directory.
+Copy `node_modules/@btd/oa-server-node/deployment.env.example` to `.env`, fill in the fields and set DB_PATH to a persistent writable path. Run the following as an unprivileged user under your service manager from your deployment directory.
 
 ```sh
 node --env-file=.env analytics.ts
@@ -209,7 +215,7 @@ Forward HTTPS traffic to 127.0.0.1:8787, preserve privacy headers and disable un
 The [Worker](server/cloudflare/index.ts) and [Node adapter](server/node/index.ts) share the same [request handler](core/server/service.ts), [SQL](core/server/store.ts) and schema. Test with local D1 using these commands.
 
 ```sh
-cp -n node_modules/@open-analytics/server-cloudflare/wrangler.example.toml wrangler.toml
+cp -n node_modules/@btd/oa-server-cloudflare/wrangler.example.toml wrangler.toml
 npx wrangler@4.177.0 d1 migrations apply DB --local
 npx wrangler@4.177.0 dev --local --var LOCAL_DEMO:true
 ```

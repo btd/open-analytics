@@ -1,9 +1,9 @@
-# @open-analytics/server-node
+# @btd/oa-server-node
 
 Self-hosted Node.js 24.14+ and SQLite collector. MIT licensed. Save as `analytics.ts` in an ES module project.
 
 ```ts
-import { init } from '@open-analytics/server-node'
+import { init } from '@btd/oa-server-node'
 
 init({
   projects: {

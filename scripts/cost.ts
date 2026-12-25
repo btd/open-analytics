@@ -1,4 +1,4 @@
-import { retainedRowsFor, maxRows } from '@open-analytics/core'
+import { retainedRowsFor, maxRows } from '@btd/oa-core'
 import { definitions } from '../examples/projects.ts'
 
 // See OPERATIONS.md for Cloudflare prices, assumptions and exclusions.

@@ -1,4 +1,4 @@
-import { resolveConfig, type Config } from '@open-analytics/core'
+import { resolveConfig, type Config } from '@btd/oa-core'
 import {
   pendingRollups,
   handle,
@@ -8,10 +8,10 @@ import {
   snapshotQuery,
   type Settings,
   type Counter
-} from '@open-analytics/core/server'
+} from '@btd/oa-core/server'
 import type { D1Database, KVNamespace, RateLimit } from '@cloudflare/workers-types'
 
-export { defineProject, type Config, type ProjectDefinitions } from '@open-analytics/core'
+export { defineProject, type Config, type ProjectDefinitions } from '@btd/oa-core'
 
 export type Bindings = Settings & {
   DB: D1Database

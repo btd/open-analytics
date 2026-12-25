@@ -1,4 +1,4 @@
-import { createClient } from '@open-analytics/client-node'
+import { createClient } from '@btd/oa-client-node'
 import { definitions } from './projects.ts'
 
 const analytics = createClient({ origin: 'https://analytics.example.org', projects: definitions })
