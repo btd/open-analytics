@@ -1,7 +1,7 @@
 name: Publish npm packages
 on:
   push:
-    tags: ['v*', 'stage-v0.1.0']
+    tags: ['v*']
 permissions:
   contents: read
 concurrency: npm-release
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install npm with staged publishing support
+      - name: Install pinned npm CLI
         run: npm install --global npm@11.21.3 --ignore-scripts --no-audit --no-fund
       - run: npm ci --ignore-scripts
       - run: npm test
@@ -30,7 +30,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict'
           import { readFileSync } from 'node:fs'
-          const version = process.env.GITHUB_REF_NAME.replace(/^(?:stage-)?v/, '')
+          const version = process.env.GITHUB_REF_NAME.slice(1)
           assert.match(version, /^\d+\.\d+\.\d+$/)
           for (const directory of JSON.parse(readFileSync('package.json')).workspaces) {
             const file = directory + '/package.json'
@@ -44,18 +44,5 @@ jobs:
           JS
       - name: Inspect public package contents
         run: npm pack --workspaces --dry-run
-      - name: Stage the first release for npm approval
-        if: github.ref_name == 'stage-v0.1.0'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_STAGE_TOKEN }}
-        run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::error::Set NPM_STAGE_TOKEN in the npm environment, then rerun this job."
-            exit 1
-          fi
-          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/stage.npmrc"
-          printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
-          npm stage publish --workspaces --access public --provenance --ignore-scripts
       - name: Publish with npm trusted publishing
-        if: startsWith(github.ref_name, 'v')
         run: npm publish --workspaces --access public --provenance --ignore-scripts

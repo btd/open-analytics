@@ -80,10 +80,10 @@ In a separate ES module project, install the core tarball alongside the package 
 npm init -y
 npm pkg set type=module
 packages=/path/to/open-analytics/dist
-npm install "$packages/btd-oa-core-0.1.0.tgz" "$packages/btd-oa-server-cloudflare-0.1.0.tgz"
+npm install "$packages/btd-oa-core-0.1.1.tgz" "$packages/btd-oa-server-cloudflare-0.1.1.tgz"
 ```
 
-Save the Worker example as `analytics.ts` and follow [deployment](#deploy-a-collector). For SQLite use `btd-oa-server-node-0.1.0.tgz` instead of the Worker tarball. For an app, install core with `btd-oa-client-browser-0.1.0.tgz` or `btd-oa-client-node-0.1.0.tgz`. Each package includes ES modules and TypeScript declarations.
+Save the Worker example as `analytics.ts` and follow [deployment](#deploy-a-collector). For SQLite use `btd-oa-server-node-0.1.1.tgz` instead of the Worker tarball. For an app, install core with `btd-oa-client-browser-0.1.1.tgz` or `btd-oa-client-node-0.1.1.tgz`. Each package includes ES modules and TypeScript declarations.
 
 ## Choose what survives an event
 

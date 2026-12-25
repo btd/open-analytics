@@ -1,6 +1,6 @@
 {
   "name": "@btd/oa-server-cloudflare",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "license": "MIT",
   "files": [
@@ -14,7 +14,7 @@
   },
   "types": "./dist/index.d.ts",
   "dependencies": {
-    "@btd/oa-core": "0.1.0",
+    "@btd/oa-core": "0.1.1",
     "@cloudflare/workers-types": "4.20260702.1"
   },
   "description": "Open Analytics collector for Cloudflare Workers, D1 and KV",
