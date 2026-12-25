@@ -5,5 +5,5 @@
     "noEmit": true,
     "composite": false
   },
-  "include": ["*.ts", "../examples/*.ts", "../deploy/*.ts"]
+  "include": ["*.ts", "../examples/*.ts"]
 }

@@ -238,3 +238,16 @@ test('browser build stays silent when imported during server-side rendering', as
   await assert.rejects(count({ ...example, origin: 'http://example.org', optedIn: true }), /origin/)
   assert.equal(send.mock.callCount(), 0)
 })
+
+test('the public catalog reflects every project definition', async () => {
+  const response = await worker.fetch(new Request('https://example.org/'), { SECRET: 'private' })
+  const live = await response.json()
+  assert.deepEqual(live.deployment, { adapter: 'cloudflare', state: 'missing-disclosure' })
+  for (const field of ['projects', 'retention']) {
+    assert.deepEqual(Object.keys(live[field]), Object.keys(definitions))
+  }
+  for (const [id, project] of Object.entries(definitions)) {
+    assert.deepEqual(live.projects[id], project.events)
+    assert.deepEqual(live.retention[id], project.retention)
+  }
+})

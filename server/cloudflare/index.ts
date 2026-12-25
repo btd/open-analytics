@@ -9,7 +9,7 @@ import {
   type Settings,
   type Counter
 } from '@open-analytics/core/server'
-import type { D1Database, KVNamespace, RateLimit, WorkerVersionMetadata } from '@cloudflare/workers-types'
+import type { D1Database, KVNamespace, RateLimit } from '@cloudflare/workers-types'
 
 export { defineProject, type Config, type ProjectDefinitions } from '@open-analytics/core'
 
@@ -18,7 +18,6 @@ export type Bindings = Settings & {
   LIMITER: RateLimit
   SNAPSHOTS: KVNamespace
   WRITE_LIMITER: RateLimit
-  CF_VERSION_METADATA?: WorkerVersionMetadata
 }
 
 // Only accepted writes use D1 during a request. Keys contain no request metadata or user identifiers.
@@ -63,10 +62,7 @@ export function init(config: Config): Worker {
         },
         (key) => allow(env, key),
         env,
-        {
-          adapter: 'cloudflare',
-          versionId: env.CF_VERSION_METADATA?.id
-        }
+        { adapter: 'cloudflare' }
       )
     }
   }

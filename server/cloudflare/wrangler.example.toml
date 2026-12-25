@@ -10,8 +10,6 @@ preview_urls = false
 OPERATOR = ""
 CONTACT = ""
 SOURCE_URL = ""
-HISTORY_URL = ""
-DEPLOYMENT_RUN_URL = ""
 HOSTING = ""
 LOG_RETENTION = ""
 BACKUP_RETENTION = ""
@@ -43,6 +41,3 @@ id = "REPLACE_WITH_KV_NAMESPACE_ID"
 name = "WRITE_LIMITER"
 namespace_id = "1003"
 simple = { limit = 40, period = 60 }
-
-[version_metadata]
-binding = "CF_VERSION_METADATA"

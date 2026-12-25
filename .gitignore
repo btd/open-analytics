@@ -5,8 +5,6 @@ node_modules/
 .env*
 wrangler.toml
 dist/
-release.env
 *.tsbuildinfo
 *.tgz
 npm-debug.log*
-docs/deployments.json.tmp

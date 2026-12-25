@@ -176,13 +176,11 @@ Run `npx oxfmt --write` to format code and configuration. Run `npm run check` to
 
 Each workspace owns its runtime dependencies and TypeScript configuration. Keep [shared code](core) independent of runtime-specific APIs.
 
-## Trace a deployment
-
-The JSON catalog at GET / can link to the exact source revision, deployment job and [public history](docs/deployments.json). Follow the [recording and verification guide](TRUST.md#public-deployment-history) to publish observations through GitHub Pages or another static host. Verification reads the catalog without sending an analytics event.
+The [release workflow](RELEASING.md) publishes npm packages. Each server package includes its database migrations and a sample configuration for the host runtime.
 
 ## Deploy a collector
 
-Start with the [independent deployment templates](deploy/README.md) for a public operator repository. They include migration instructions, preflight checks and GitHub Actions for recording releases. See [package releases](RELEASING.md) for the separate npm workflow.
+Install the [packages](#install-in-your-own-project) in your own project. You control the infrastructure, release process and public source for your collector.
 
 Before deploying, review your own projects, publish the reviewed source and read [TRUST.md](TRUST.md). Both adapters expose the following **public** settings at GET /. Never put secrets in them.
 
@@ -193,8 +191,6 @@ Before deploying, review your own projects, publish the reviewed source and read
 | HOSTING | Providers and intermediaries that can see requests |
 | LOG_RETENTION | Request metadata logged at each layer and for how long |
 | BACKUP_RETENTION | What is backed up and when copies expire |
-
-Optional deployment tracking uses HISTORY_URL and DEPLOYMENT_RUN_URL. Both are public.
 
 Missing required fields or an invalid source URL disable writes with HTTP 503. These are operator declarations. The code cannot verify them. Never set LOCAL_DEMO on public deployments. Set PAUSE_WRITES=true and restart or redeploy to stop counting while preserving the catalog and exports. To stop network traffic reaching the collector, disable its route at the edge.
 

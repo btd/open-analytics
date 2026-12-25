@@ -3,8 +3,6 @@ export type Settings = {
   OPERATOR?: string
   CONTACT?: string
   SOURCE_URL?: string
-  HISTORY_URL?: string
-  DEPLOYMENT_RUN_URL?: string
   HOSTING?: string
   LOG_RETENTION?: string
   BACKUP_RETENTION?: string
@@ -41,10 +39,5 @@ export function disclosure(settings: Settings) {
         : complete
           ? 'enabled'
           : 'missing-disclosure'
-  return {
-    ...details,
-    state,
-    history: publicLink(settings.HISTORY_URL?.trim()),
-    run: publicLink(settings.DEPLOYMENT_RUN_URL?.trim())
-  }
+  return { ...details, state }
 }

@@ -43,7 +43,7 @@ async function report(
   })
 }
 
-type Runtime = { adapter: 'node' } | { adapter: 'cloudflare'; versionId?: string }
+type Runtime = { adapter: 'node' | 'cloudflare' }
 
 export async function handle(
   registry: Registry,
