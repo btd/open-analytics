@@ -23,7 +23,10 @@ export function snapshot(origin: string, catalog: unknown) {
   assert(d.adapter === 'node' || d.adapter === 'cloudflare')
   const source = link(d.source)
   const revision = new URL(source).pathname.split('/').filter(Boolean).at(-1)
-  assert(revision && /^[a-f0-9]{40}$/.test(revision), 'SOURCE_URL must end in a full Git commit SHA')
+  assert(
+    revision && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(revision),
+    'SOURCE_URL must end in a full Git commit SHA'
+  )
   const fields: Record<string, string> = {}
   for (const key of ['operator', 'contact', 'hosting', 'logs', 'backups']) {
     const value = d[key]

@@ -88,3 +88,14 @@ test('enabling requires a complete recent report generated since the observation
   assert.throws(() => checkReport(report, observed, now + 5400000), /fresh snapshot/)
   assert.throws(() => checkReport({ asOf: report.asOf }, observed, now), /Missing snapshot/)
 })
+
+test('deployment history supports SHA-256 repositories and rejects truncated revisions', async () => {
+  const live = await catalog()
+  const revision = 'b'.repeat(64)
+  live.deployment.source = env.SOURCE_URL.replace(head, revision)
+  const entry = record(origin, live, revision, definitions)
+  const observedAt = new Date().toISOString()
+  assert.equal(verify(origin, live, [{ ...entry, observedAt }]), observedAt)
+  live.deployment.source = live.deployment.source.slice(0, -1)
+  assert.throws(() => record(origin, live, revision.slice(0, -1), definitions), /full Git commit/)
+})
