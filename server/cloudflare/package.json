@@ -1,0 +1,26 @@
+{
+  "name": "@open-analytics/server-cloudflare",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "migrations",
+    "!dist/*.tsbuildinfo",
+    "wrangler.example.toml"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@open-analytics/core": "0.1.0",
+    "@cloudflare/workers-types": "4.20260702.1"
+  },
+  "description": "Open Analytics collector for Cloudflare Workers, D1 and KV",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/btd/open-analytics.git",
+    "directory": "server/cloudflare"
+  }
+}

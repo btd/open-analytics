@@ -1,0 +1,31 @@
+{
+  "name": "@open-analytics/server-node",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "migrations",
+    "!dist/*.tsbuildinfo",
+    "deployment.env.example"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@open-analytics/core": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5"
+  },
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "description": "Open Analytics collector for Node.js and SQLite",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/btd/open-analytics.git",
+    "directory": "server/node"
+  }
+}

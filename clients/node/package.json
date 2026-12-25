@@ -1,0 +1,29 @@
+{
+  "name": "@open-analytics/client-node",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "!dist/*.tsbuildinfo"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@open-analytics/core": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5"
+  },
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "description": "Opt-in Open Analytics client for Node.js command-line applications",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/btd/open-analytics.git",
+    "directory": "clients/node"
+  }
+}

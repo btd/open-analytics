@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "semi": false,
+  "trailingComma": "none",
+  "printWidth": 110,
+  "sortPackageJson": false,
+  "ignorePatterns": ["**/*.md", "docs/deployments.json"]
+}

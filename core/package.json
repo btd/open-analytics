@@ -1,0 +1,24 @@
+{
+  "name": "@open-analytics/core",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "!dist/*.tsbuildinfo",
+    "schema.sql"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./server": "./dist/server/index.js",
+    "./client": "./dist/client.js",
+    "./schema.sql": "./schema.sql"
+  },
+  "types": "./dist/index.d.ts",
+  "description": "Project definitions, validation and shared counter logic for Open Analytics",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/btd/open-analytics.git",
+    "directory": "core"
+  }
+}

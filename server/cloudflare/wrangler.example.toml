@@ -1,0 +1,48 @@
+name = "open-analytics"
+main = "analytics.ts"
+compatibility_date = "2026-01-01"
+workers_dev = false
+preview_urls = false
+# Uncomment and set a dedicated hostname in your Cloudflare zone.
+# routes = [{ pattern = "analytics.example.org", custom_domain = true }]
+
+[vars]
+OPERATOR = ""
+CONTACT = ""
+SOURCE_URL = ""
+HISTORY_URL = ""
+DEPLOYMENT_RUN_URL = ""
+HOSTING = ""
+LOG_RETENTION = ""
+BACKUP_RETENTION = ""
+PAUSE_WRITES = "false"
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+migrations_dir = "node_modules/@open-analytics/server-cloudflare/migrations"
+database_name = "open-analytics"
+database_id = "REPLACE_WITH_DATABASE_ID"
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 25, period = 60 }
+
+# Across projects, per Cloudflare location. Allocate unique namespaces per deployment.
+[triggers]
+crons = ["0 * * * *"]
+
+[[kv_namespaces]]
+binding = "SNAPSHOTS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[[ratelimits]]
+name = "WRITE_LIMITER"
+namespace_id = "1003"
+simple = { limit = 40, period = 60 }
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"

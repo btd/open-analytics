@@ -1,0 +1,23 @@
+{
+  "name": "@open-analytics/client-browser",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "!dist/*.tsbuildinfo"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@open-analytics/core": "0.1.0"
+  },
+  "description": "Opt-in Open Analytics browser client with GPC and DNT support",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/btd/open-analytics.git",
+    "directory": "clients/browser"
+  }
+}

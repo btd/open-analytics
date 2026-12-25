@@ -1,0 +1,32 @@
+{
+  "name": "open-analytics",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "scripts": {
+    "start": "tsc -b && node examples/node.ts",
+    "build": "tsc -b",
+    "check": "oxfmt --check && oxlint --deny-warnings && tsc -b && tsc -p scripts",
+    "test": "npm run check && node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "typescript": "7.1.2"
+  },
+  "workspaces": [
+    "core",
+    "clients/browser",
+    "clients/node",
+    "server/cloudflare",
+    "server/node"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/btd/open-analytics.git"
+  }
+}
